@@ -6,7 +6,7 @@ interface ShopListRepository {
     fun addShopItem(shopItem: ShopItem)
     fun deleteShopItem(shopItem: ShopItem)
     fun editeShopItem(shopItem: ShopItem)
-    fun getShopItem(shopItem: Int): ShopItem
+    fun getShopItem(shopItemID: Int): ShopItem
 
     fun getShopList(): LiveData<List<ShopItem>>
 }
