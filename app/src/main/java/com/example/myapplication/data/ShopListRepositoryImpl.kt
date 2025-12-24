@@ -5,11 +5,19 @@ import androidx.lifecycle.MutableLiveData
 import com.example.myapplication.domain.ShopItem
 import com.example.myapplication.domain.ShopListRepository
 
-class ShopListRepositoryImpl : ShopListRepository {
+object ShopListRepositoryImpl : ShopListRepository {
 
     var shopList = sortedSetOf<ShopItem>({ o1, o2 -> o1.id.compareTo(o2.id) })
     private val shopListLD = MutableLiveData<List<ShopItem>>()
     var autoIncrement = 0
+
+    init {
+        for (i in 0..10) {
+            val item = ShopItem("$i", i, true)
+            addShopItem(item)
+        }
+    }
+
     override fun addShopItem(shopItem: ShopItem) {
         if (shopItem.id == ShopItem.UNDEFINED_ID) {
             shopItem.id = autoIncrement++
@@ -32,14 +40,15 @@ class ShopListRepositoryImpl : ShopListRepository {
     override fun getShopItem(shopItemID: Int): ShopItem {
         return shopList.find {
             it.id == shopItemID
-        } ?:throw Exception("item with $shopItemID not found")
+        } ?: throw Exception("item with $shopItemID not found")
     }
 
 
     override fun getShopList(): LiveData<List<ShopItem>> {
         return shopListLD
     }
-    fun updateListLD(){
+
+    fun updateListLD() {
         shopListLD.value = shopList.toList()
     }
 }
