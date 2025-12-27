@@ -12,8 +12,8 @@ object ShopListRepositoryImpl : ShopListRepository {
     var autoIncrement = 0
 
     init {
-        for (i in 0..10) {
-            val item = ShopItem("$i", i, true)
+        for (i in 0..100) {
+            val item = ShopItem("Салфетки", i, true)
             addShopItem(item)
         }
     }
