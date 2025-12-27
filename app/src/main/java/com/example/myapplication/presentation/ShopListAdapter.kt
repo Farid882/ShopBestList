@@ -19,7 +19,7 @@ class ShopListAdapter : RecyclerView.Adapter<ShopListAdapter.ShopItemViewHolder>
     override fun onCreateViewHolder(
         parent: ViewGroup,
         viewType: Int,
-    ): ShopListAdapter.ShopItemViewHolder {
+    ): ShopItemViewHolder {
         val view = LayoutInflater.from(parent.context)
             .inflate(R.layout.item_shop_enabled, parent, false)
         return ShopItemViewHolder(view)
