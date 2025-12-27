@@ -26,7 +26,7 @@ class ShopListAdapter : RecyclerView.Adapter<ShopListAdapter.ShopItemViewHolder>
     }
 
     override fun onBindViewHolder(
-        holder: ShopListAdapter.ShopItemViewHolder,
+        holder:ShopItemViewHolder,
         position: Int,
     ) {
         val shopItem = shopList[position]
