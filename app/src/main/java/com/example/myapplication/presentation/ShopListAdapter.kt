@@ -38,7 +38,7 @@ class ShopListAdapter : RecyclerView.Adapter<ShopListAdapter.ShopItemViewHolder>
         return shopList.size
     }
 
-    class ShopItemViewHolder(val view: View) : RecyclerView.ViewHolder(view) {
+    class ShopItemViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         val tv_name = view.findViewById<TextView>(R.id.tv_name)
         val tv_count = view.findViewById<TextView>(R.id.tv_count)
     }
