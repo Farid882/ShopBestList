@@ -4,16 +4,17 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import com.example.myapplication.domain.ShopItem
 import com.example.myapplication.domain.ShopListRepository
+import kotlin.random.Random
 
 object ShopListRepositoryImpl : ShopListRepository {
 
     var shopList = sortedSetOf<ShopItem>({ o1, o2 -> o1.id.compareTo(o2.id) })
     private val shopListLD = MutableLiveData<List<ShopItem>>()
-    var autoIncrement = 0
+    private var autoIncrement = 0
 
     init {
         for (i in 0..100) {
-            val item = ShopItem("Салфетки", i, true)
+            val item = ShopItem("Name $i", i, Random.nextBoolean())
             addShopItem(item)
         }
     }
@@ -23,12 +24,12 @@ object ShopListRepositoryImpl : ShopListRepository {
             shopItem.id = autoIncrement++
         }
         shopList.add(shopItem)
-        updateListLD()
+        updateList()
     }
 
     override fun deleteShopItem(shopItem: ShopItem) {
         shopList.remove(shopItem)
-        updateListLD()
+        updateList()
     }
 
     override fun editeShopItem(shopItem: ShopItem) {
@@ -48,7 +49,7 @@ object ShopListRepositoryImpl : ShopListRepository {
         return shopListLD
     }
 
-    fun updateListLD() {
+    fun updateList() {
         shopListLD.value = shopList.toList()
     }
 }

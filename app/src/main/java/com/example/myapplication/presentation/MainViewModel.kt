@@ -17,6 +17,9 @@ class MainViewModel: ViewModel() {
 
     fun changeEnabledState(shopItem: ShopItem){
         val newItem = shopItem.copy(enabled = !shopItem.enabled)
-        editeShopItemUseCase.editeShopItemUseCase(shopItem)
+        editeShopItemUseCase.editeShopItem(newItem)
+    }
+    fun deleteShopItem(shopItem: ShopItem){
+        deleteShopItemUseCase.deleteShopItem(shopItem)
     }
 }
