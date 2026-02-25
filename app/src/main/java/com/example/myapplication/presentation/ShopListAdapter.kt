@@ -2,27 +2,22 @@ package com.example.myapplication.presentation
 
 import android.util.Log
 import android.view.LayoutInflater
-import android.view.View
 import android.view.ViewGroup
-import android.widget.TextView
-import androidx.recyclerview.widget.RecyclerView
+import androidx.recyclerview.widget.ListAdapter
 import com.example.myapplication.R
 import com.example.myapplication.domain.ShopItem
 
-class ShopListAdapter : RecyclerView.Adapter<ShopListAdapter.ShopItemViewHolder>() {
-    var count: Int = 0
-    var shopList = listOf<ShopItem>()
-        set(value) {
-            field = value
-            notifyDataSetChanged()
-        }
-    var onShopLongClickListener:((ShopItem)-> Unit)?=null
-    var onShopClickListener:((ShopItem)-> Unit)?=null
+class ShopListAdapter : ListAdapter<ShopItem, ShopItemViewHolder>(
+    ShopItemDiffCallback()
+) {
+    var onShopLongClickListener: ((ShopItem) -> Unit)? = null
+    var onShopClickListener: ((ShopItem) -> Unit)? = null
 
     override fun onCreateViewHolder(
         parent: ViewGroup,
         viewType: Int,
     ): ShopItemViewHolder {
+        var count = 0
         Log.d("ShopListAdapter", "createViewHolder : count = ${++count}")
         val layout = when (viewType) {
             VIEW_TYPE_ENABLED -> R.layout.item_shop_enabled
@@ -39,13 +34,13 @@ class ShopListAdapter : RecyclerView.Adapter<ShopListAdapter.ShopItemViewHolder>
         holder: ShopItemViewHolder,
         position: Int,
     ) {
-        val shopItem = shopList[position]
+        val shopItem = currentList[position]
         if (shopItem.enabled) {
             holder.tv_name.text = shopItem.name
             holder.tv_count.text = shopItem.count.toString()
 
         } else {
-            holder.tv_name.text = shopItem.name
+            holder.tv_name.text = ""
             holder.tv_count.text = shopItem.count.toString()
         }
         holder.view.setOnLongClickListener {
@@ -57,12 +52,9 @@ class ShopListAdapter : RecyclerView.Adapter<ShopListAdapter.ShopItemViewHolder>
         }
     }
 
-    override fun getItemCount(): Int {
-        return shopList.size
-    }
-
     override fun getItemViewType(position: Int): Int {
-        val item = shopList[position]
+
+        val item = currentList[position]
         return if (item.enabled) {
             VIEW_TYPE_ENABLED
         } else {
@@ -70,21 +62,11 @@ class ShopListAdapter : RecyclerView.Adapter<ShopListAdapter.ShopItemViewHolder>
         }
     }
 
-    class ShopItemViewHolder(val view: View) : RecyclerView.ViewHolder(view) {
-        val tv_name = view.findViewById<TextView>(R.id.tv_name)
-        val tv_count = view.findViewById<TextView>(R.id.tv_count)
-    }
 
     companion object {
         const val VIEW_TYPE_ENABLED = 100
         const val VIEW_TYPE_DISABLED = 101
         const val MAX_POOL_SIZE = 20
-    }
-    interface OnShopLongClickListener{
-        fun onShopItemClick(shopItem: ShopItem)
-    }
-    interface OnShopClickListener{
-        fun onShopItemClick(shopItem: ShopItem)
     }
 
 }

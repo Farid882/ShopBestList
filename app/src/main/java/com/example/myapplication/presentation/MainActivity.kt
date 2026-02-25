@@ -14,7 +14,6 @@ import com.example.myapplication.R
 
 class MainActivity : AppCompatActivity() {
     lateinit var viewModel: MainViewModel
-    lateinit var callback: SwipeToDeleteCallback
     lateinit var shopListAdapter: ShopListAdapter
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -23,7 +22,7 @@ class MainActivity : AppCompatActivity() {
         setupRecyclerView()
         viewModel = ViewModelProvider(this)[MainViewModel::class.java]
         viewModel.shopList.observe(this) {
-            shopListAdapter.shopList = it
+            shopListAdapter.submitList(it)
         }
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
@@ -35,7 +34,6 @@ class MainActivity : AppCompatActivity() {
     fun setupRecyclerView() {
         val rvShopList = findViewById<RecyclerView>(R.id.rv_recycler_view)
         shopListAdapter = ShopListAdapter()
-        callback = SwipeToDeleteCallback(shopListAdapter, ItemTouchHelper.RIGHT or LEFT)
         with(rvShopList) {
             adapter = shopListAdapter
             recycledViewPool.setMaxRecycledViews(
@@ -47,14 +45,48 @@ class MainActivity : AppCompatActivity() {
                 ShopListAdapter.MAX_POOL_SIZE
             )
         }
-        shopListAdapter.onShopLongClickListener = {
-            viewModel.changeEnabledState(it)
-        }
-        shopListAdapter.onShopClickListener={
-            Log.d("MainActivity",it.toString())
+        setupLongClickListener()
+        setupOnClickListener()
+        setupSwipeListener(rvShopList)
+    }
+
+    private fun setupSwipeListener(rvShopList: RecyclerView?) {
+        val callback = object : ItemTouchHelper.SimpleCallback(
+            0,
+            LEFT or ItemTouchHelper.RIGHT
+        ) {
+            override fun onMove(
+                recyclerView: RecyclerView,
+                viewHolder: RecyclerView.ViewHolder,
+                target: RecyclerView.ViewHolder,
+            ): Boolean {
+                return false
+            }
+
+            override fun onSwiped(
+                viewHolder: RecyclerView.ViewHolder,
+                direction: Int,
+            ) {
+                val item = shopListAdapter.currentList[viewHolder.absoluteAdapterPosition]
+                viewModel.deleteShopItem(item)
+            }
+
         }
 
         val itemTouchHelper = ItemTouchHelper(callback)
         itemTouchHelper.attachToRecyclerView(rvShopList)
+    }
+
+    private fun setupOnClickListener() {
+        shopListAdapter.onShopClickListener = {
+            Log.d("MainActivity", it.toString())
+        }
+    }
+
+
+    private fun setupLongClickListener() {
+        shopListAdapter.onShopLongClickListener = {
+            viewModel.changeEnabledState(it)
+        }
     }
 }
